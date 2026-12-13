@@ -2,7 +2,8 @@ export default function ShareIcon() {
   return (
     <svg
       viewBox="0 0 200 200"
-      className="w-52 h-52 text-primary/70"
+      width="220"
+      height="220"
       fill="none"
       stroke="currentColor"
       strokeWidth="3"

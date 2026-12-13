@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next"
-
+import { Card } from "@yakad/ui/client"
+import { Column, Container, Grid, GridItem, Typography } from "@yakad/ui"
 import QuranIcon from "@/assets/icons/QuranIcon"
 import ShareIcon from "@/assets/icons/ShareIcon"
 
 export default function AppsSection() {
-
   const { t } = useTranslation()
 
   const sections = [
@@ -23,34 +23,50 @@ export default function AppsSection() {
   ]
 
   return (
-    <section className="my-32 px-6 flex justify-center">
-      <div className="max-w-6xl w-full space-y-32">
-        {sections.map((section, i) => (
-          <div
-            key={i}
-            className={`flex flex-col md:flex-row items-center gap-16 ${i % 2 === 1 ? "md:flex-row-reverse" : ""
-              }`}
-          >
-            <div className="flex-1">
-              <h2 className="text-3xl font-semibold text-foreground">
-                {section.title}
-              </h2>
+    <Container maxWidth="76rem" paddingInline="large" paddingBlock="extra-extra-large">
+      <Column gap="extra-extra-large">
+        {sections.map((section, index) => {
+          const copy = (
+            <GridItem span={1}>
+              <Column gap="small" justify="center">
+                <Typography variant="h2">{section.title}</Typography>
+                <Typography color="secondary">{section.text1}</Typography>
+                <Typography color="secondary">{section.text2}</Typography>
+              </Column>
+            </GridItem>
+          )
+          const art = (
+            <GridItem span={1}>
+              <Column align="center" justify="center">
+                <Typography as="span" color="primary">
+                  {section.icon}
+                </Typography>
+              </Column>
+            </GridItem>
+          )
 
-              <p className="mt-4 text-muted-foreground leading-relaxed text-justify">
-                {section.text1}
-              </p>
-
-              <p className="mt-4 text-muted-foreground leading-relaxed text-justify">
-                {section.text2}
-              </p>
-            </div>
-
-            <div className="flex-1 flex justify-center">
-              {section.icon}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+          return (
+            <Card key={section.title} variant="filled" padding="large">
+              <Grid
+                columns={{ compact: 1, medium: 1, expanded: 2, large: 2, extraLarge: 2 }}
+                gap="large"
+              >
+                {index % 2 === 1 ? (
+                  <>
+                    {art}
+                    {copy}
+                  </>
+                ) : (
+                  <>
+                    {copy}
+                    {art}
+                  </>
+                )}
+              </Grid>
+            </Card>
+          )
+        })}
+      </Column>
+    </Container>
   )
 }

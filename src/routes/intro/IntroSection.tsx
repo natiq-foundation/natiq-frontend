@@ -1,61 +1,46 @@
 import { openApp } from "@/lib/appLink"
 import VerseTicker from "./RandomVerse"
-import LogoIcon from "@/assets/icons/logoicon.svg?react"
+import logoUrl from "@/assets/icons/logoicon.svg"
 import { useTranslation } from "react-i18next"
-import { Button } from "@/components/ui/button"
+import { Button, Card } from "@yakad/ui/client"
+import { Column, Container, Grid, GridItem, Image, Row, Typography } from "@yakad/ui"
 
 export function IntroSection() {
-
   const { t } = useTranslation()
 
   return (
-    <section className="px-6 pt-32 flex justify-center">
-      <div
-        className="
-        max-w-6xl w-full
-        rounded-[28px]
-        bg-surface-container
-        elevation-2
-        p-12
-        flex flex-col md:flex-row
-        items-center
-        gap-16
-      "
-      >
-        {/* logo */}
-        <div className="flex-1 flex justify-center">
-          <div
-            className="
-            w-48 h-48
-            flex items-center justify-center
-            rounded-full
-            bg-primary/10
-          "
-          >
-            <LogoIcon className="w-40 h-40 text-foreground" />
-          </div>
-        </div>
-
-        {/* text side */}
-        <div className="flex-1 flex flex-col items-center text-center gap-6">
-          <h1 className="font-[Amiri] text-5xl leading-tight">
-            الْقُرآنُ <span className="text-primary">النّاطِق</span>
-          </h1>
-
-          <p className="text-muted-foreground text-lg">
-            Natiq Quran
-          </p>
-
-          <VerseTicker />
-
-          <Button
-            onClick={() => openApp("quran")}
-          >
-            {t("intro.openApp")}
-          </Button>
-        </div>
-
-      </div>
-    </section>
+    <Container maxWidth="76rem" paddingInline="large" paddingBlock="extra-extra-large">
+      <Card variant="elevated" padding="extra-large">
+        <Grid
+          columns={{ compact: 1, medium: 1, expanded: 2, large: 2, extraLarge: 2 }}
+          gap="extra-extra-large"
+        >
+          <GridItem span={1}>
+            <Column align="center" justify="center">
+              <Image src={logoUrl} alt="Natiq" width={220} height={220} shape="circular" fit="contain" />
+            </Column>
+          </GridItem>
+          <GridItem span={1}>
+            <Column align="center" justify="center" gap="large">
+              <Column align="center" gap="small">
+                <Row align="center" justify="center" wrap gap="small">
+                  <Typography variant="h1" align="center">
+                    الْقُرآنُ
+                  </Typography>
+                  <Typography variant="h1" as="span" align="center" color="primary">
+                    النّاطِق
+                  </Typography>
+                </Row>
+                <Typography variant="title-large" color="secondary">
+                  Natiq Quran
+                </Typography>
+              </Column>
+              <VerseTicker />
+              <Button onClick={() => openApp("quran")}>{t("intro.openApp")}</Button>
+            </Column>
+          </GridItem>
+        </Grid>
+      </Card>
+    </Container>
   )
 }

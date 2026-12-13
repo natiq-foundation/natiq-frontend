@@ -54,6 +54,7 @@ export default {
         blog: "Blog",
         sponsor: "Sponsor",
         developer: "Developer",
+        comingSoon: "Coming soon",
     },
 
 

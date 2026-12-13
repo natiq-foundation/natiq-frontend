@@ -1,16 +1,16 @@
 import { useTranslation } from "react-i18next"
 import AppsMenu from "@/components/modules/apps/AppsMenu"
+import { Column, Container, Typography } from "@yakad/ui"
 
 export default function Apps() {
-    const { t } = useTranslation()
+  const { t } = useTranslation()
 
-    return (
-        <div className="w-full max-w-xl mt-10 flex flex-col gap-5">
-            <h1 className="text-2xl font-semibold text-on-surface">
-                {t("launcher.apps")}
-            </h1>
-
-            <AppsMenu />
-        </div>
-    )
+  return (
+    <Container maxWidth="40rem" paddingInline="large" paddingBlock="page">
+      <Column gap="large">
+        <Typography variant="h1">{t("launcher.apps")}</Typography>
+        <AppsMenu />
+      </Column>
+    </Container>
+  )
 }

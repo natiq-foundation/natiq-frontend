@@ -52,6 +52,7 @@ export default {
         blog: "وبلاگ",
         sponsor: "حمایت مالی",
         developer: "توسعه‌دهنده",
+        comingSoon: "به‌زودی",
     },
 
 

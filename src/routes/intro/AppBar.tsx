@@ -1,21 +1,28 @@
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import { Material } from "@yakad/symbols"
-
-import { DropdownButton } from "./DropdownButton"
+import {
+  AppBar as YakadAppBar,
+  IconButton,
+  NavigationDrawer,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@yakad/ui/client"
+import { List, ListItem } from "@yakad/ui"
+import { useTranslation } from "react-i18next"
+import { openApp } from "@/lib/appLink"
 import AppsMenu from "@/components/modules/apps/AppsMenu"
-import { SideDrawer } from "./SideDrawer"
 import { SettingsDropdown } from "./SettingsDropdown"
 import OnlineStatus from "@/components/modules/status/OnlineStatus"
-
-import { useTranslation } from "react-i18next"
 
 type Props = {
   hideApps?: boolean
 }
 
+type AppSubdomain = "blog" | "sponsor" | "dev"
+
 export function AppBar({ hideApps }: Props) {
   const { t } = useTranslation()
-
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [appsOpen, setAppsOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -27,106 +34,83 @@ export function AppBar({ hideApps }: Props) {
     }
 
     window.addEventListener("scroll", closeOnScroll)
-
-    return () => {
-      window.removeEventListener("scroll", closeOnScroll)
-    }
+    return () => window.removeEventListener("scroll", closeOnScroll)
   }, [])
+
+  const drawerItems: { icon: "newspaper" | "favorite" | "construction"; label: string; subdomain: AppSubdomain; filled?: boolean }[] = [
+    { icon: "newspaper", label: t("drawer.blog"), subdomain: "blog" },
+    { icon: "favorite", label: t("drawer.sponsor"), subdomain: "sponsor", filled: true },
+    { icon: "construction", label: t("drawer.devTools"), subdomain: "dev" },
+  ]
 
   return (
     <>
-
-      <div className="sticky top-0 left-0 right-0 z-30 flex flex-col">
-        <OnlineStatus />
-
-        <header
-          className="
-                        flex justify-center px-4 pt-4
-                        backdrop-blur-md
-                    "
-        >
-          <div
-            className="
-                            w-full max-w-6xl h-16 px-4
-                            flex items-center justify-between
-                            rounded-2xl
-                            bg-surface-container
-                            elevation-3
-                        "
+      <OnlineStatus />
+      <YakadAppBar
+        variant="small"
+        trackScroll
+        headline={t("appBar.title")}
+        leading={
+          <IconButton
+            aria-label={t("drawer.menu")}
+            onClick={() => {
+              setDrawerOpen(true)
+              setAppsOpen(false)
+              setSettingsOpen(false)
+            }}
           >
-            {/* Left */}
-            <div className="flex items-center">
-              <button
-                onClick={() => {
-                  setDrawerOpen(true)
-                  setAppsOpen(false)
-                  setSettingsOpen(false)
-                }}
-                className="
-                                    p-2 rounded-full
-                                    hover:bg-surface-container-high
-                                    transition
-                                "
-              >
-                <Material icon="menu" size={22} />
-              </button>
-
-              <span className="ml-3 font-medium text-sm tracking-wide">
-                {t("appBar.title")}
-              </span>
-            </div>
-
-            {/* Right */}
-            <div className="flex items-center gap-1">
-              {!hideApps && (
-                <DropdownButton
-                  open={appsOpen}
-                  toggle={() => {
-                    setAppsOpen(!appsOpen)
-                    setSettingsOpen(false)
-                  }}
-                  close={() => setAppsOpen(false)}
-                  icon={
-                    <Material
-                      icon="apps"
-                      filled={appsOpen}
-                      type="round"
-                      weight={500}
-                      opticalSize={24}
-                    />
-                  }
-                  width="w-[26rem] max-w-[calc(100vw-2rem)]"
-                >
+            <Material icon="menu" />
+          </IconButton>
+        }
+        actions={
+          <>
+            {!hideApps && (
+              <Popover open={appsOpen} onOpenChange={setAppsOpen}>
+                <PopoverTrigger asChild>
+                  <IconButton aria-label={t("launcher.apps")}>
+                    <Material icon="apps" filled={appsOpen} type="round" weight={500} opticalSize={24} />
+                  </IconButton>
+                </PopoverTrigger>
+                <PopoverContent style={{ width: "min(26rem, calc(100vw - 2rem))" }}>
                   <AppsMenu />
-                </DropdownButton>
-              )}
+                </PopoverContent>
+              </Popover>
+            )}
 
-              <DropdownButton
-                open={settingsOpen}
-                toggle={() => {
-                  setSettingsOpen(!settingsOpen)
-                  setAppsOpen(false)
-                }}
-                close={() => setSettingsOpen(false)}
-                icon={
-                  <Material
-                    icon="settings"
-                    filled={settingsOpen}
-                    type="round"
-                    weight={500}
-                    opticalSize={24}
-                  />
-                }
-                width="w-60"
-              >
+            <Popover open={settingsOpen} onOpenChange={setSettingsOpen}>
+              <PopoverTrigger asChild>
+                <IconButton aria-label={t("launcher.settings")}>
+                  <Material icon="settings" filled={settingsOpen} type="round" weight={500} opticalSize={24} />
+                </IconButton>
+              </PopoverTrigger>
+              <PopoverContent>
                 <SettingsDropdown />
-              </DropdownButton>
-            </div>
-          </div>
-        </header>
-      </div>
+              </PopoverContent>
+            </Popover>
+          </>
+        }
+      />
 
-      <SideDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <NavigationDrawer
+        open={drawerOpen}
+        onOpenChange={setDrawerOpen}
+        title={t("drawer.menu")}
+        description={t("appBar.title")}
+        side="start"
+        size="compact"
+      >
+        <List label={t("drawer.menu")}>
+          {drawerItems.map((item) => (
+            <ListItem
+              key={item.subdomain}
+              headline={item.label}
+              leading={<Material icon={item.icon} filled={item.filled} type="round" />}
+              interactive
+              onClick={() => openApp(item.subdomain)}
+            />
+          ))}
+        </List>
+      </NavigationDrawer>
     </>
   )
 }

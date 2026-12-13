@@ -1,47 +1,76 @@
-import { Outlet } from "react-router-dom"
-import { useEffect } from "react"
+import { Outlet, useLocation, useNavigate } from "react-router-dom"
+import { useEffect, type MouseEvent } from "react"
 import { useTranslation } from "react-i18next"
 import { useSettings } from "@/context/settingsContext"
-import ResponsiveMenu, { NavItem } from "@/components/modules/nav/ResponsiveNav"
 import { Material } from "@yakad/symbols"
+import { PageShell } from "@yakad/ui"
+import {
+  NavigationBar,
+  NavigationBarItem,
+  NavigationBarList,
+  NavigationRail,
+  NavigationSuite,
+} from "@yakad/ui/client"
 
 export default function LauncherLayout() {
-    const { t } = useTranslation()
-    const [settings, setSettings] = useSettings()
-    const pwaState = settings.pwaInstallPopup
+  const { t } = useTranslation()
+  const [settings, setSettings] = useSettings()
+  const pwaState = settings.pwaInstallPopup
+  const location = useLocation()
+  const navigate = useNavigate()
 
-    useEffect(() => {
-        const p = new URLSearchParams(window.location.search)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
 
-        if (p.get("src") === "pwa_install" && !pwaState.seen) {
-            setSettings((prev) => ({
-                ...prev,
-                pwaInstallPopup: {
-                    ...prev.pwaInstallPopup,
-                    seen: true,
-                },
-            }))
-        }
-    }, [pwaState.seen, setSettings])
+    if (params.get("src") === "pwa_install" && !pwaState.seen) {
+      setSettings((prev) => ({
+        ...prev,
+        pwaInstallPopup: {
+          ...prev.pwaInstallPopup,
+          seen: true,
+        },
+      }))
+    }
+  }, [pwaState.seen, setSettings])
 
-    return (
-        <div className="min-h-screen flex flex-col bg-surface">
-            <main className="flex-1 flex flex-col items-center px-4 py-10">
-                <Outlet />
-            </main>
+  const destinations = [
+    { to: "/launcher/apps", label: t("launcher.apps"), icon: "apps" as const },
+    { to: "/launcher/settings", label: t("launcher.settings"), icon: "settings" as const },
+  ]
 
-            <ResponsiveMenu open>
-                <NavItem
-                    label={t("launcher.apps")}
-                    icon={<Material icon="apps" />}
-                    to="/launcher/apps"
-                />
-                <NavItem
-                    label={t("launcher.settings")}
-                    icon={<Material icon="settings" />}
-                    to="/launcher/settings"
-                />
-            </ResponsiveMenu>
-        </div>
-    )
+  const renderDestinations = () =>
+    destinations.map((item) => (
+      <NavigationBarItem
+        key={item.to}
+        href={item.to}
+        icon={<Material icon={item.icon} />}
+        label={item.label}
+        active={location.pathname.startsWith(item.to)}
+        onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+          event.preventDefault()
+          navigate(item.to)
+        }}
+      />
+    ))
+
+  return (
+    <PageShell
+      navigation={
+        <NavigationSuite
+          bar={
+            <NavigationBar aria-label={t("launcher.apps")}>
+              <NavigationBarList>{renderDestinations()}</NavigationBarList>
+            </NavigationBar>
+          }
+          rail={
+            <NavigationRail label={t("launcher.apps")} size="compact">
+              {renderDestinations()}
+            </NavigationRail>
+          }
+        />
+      }
+    >
+      <Outlet />
+    </PageShell>
+  )
 }

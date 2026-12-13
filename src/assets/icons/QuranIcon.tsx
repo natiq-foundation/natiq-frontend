@@ -2,7 +2,8 @@ export default function QuranIcon() {
   return (
     <svg
       viewBox="0 0 200 200"
-      className="w-56 h-56 text-primary/80"
+      width="220"
+      height="220"
       fill="none"
       stroke="currentColor"
       strokeWidth="3"

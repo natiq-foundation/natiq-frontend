@@ -53,6 +53,7 @@ export default {
         blog: "المدونة",
         sponsor: "الدعم",
         developer: "المطور",
+        comingSoon: "قريباً",
     },
 
 
