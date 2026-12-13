@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@yakad/ui"
 import { openApp } from "@/lib/appLink"
 import { links } from "@/links"
 import { useTranslation } from "react-i18next"
