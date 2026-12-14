@@ -53,6 +53,7 @@ export default {
         blog: "Bloq",
         sponsor: "Dəstək",
         developer: "Tərtibatçı",
+        comingSoon: "Tezliklə",
     },
 
 

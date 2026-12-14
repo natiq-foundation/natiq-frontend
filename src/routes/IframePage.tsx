@@ -5,11 +5,10 @@ export default function IframePage() {
   const src = params.get("src")
 
   return (
-    <div className="w-screen h-screen">
-      <iframe
-        src={src || ""}
-        className="w-full h-full border-0"
-      />
-    </div>
+    <iframe
+      title="Embedded Natiq application"
+      src={src || ""}
+      style={{ display: "block", width: "100%", height: "100dvh", border: 0 }}
+    />
   )
 }

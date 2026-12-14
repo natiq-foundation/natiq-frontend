@@ -1,7 +1,7 @@
 import React from "react"
 import ReactDOM from "react-dom/client"
 import App from "./App"
-import "./style.css"
+import "@yakad/ui/styles.css"
 import { registerSW } from "virtual:pwa-register"
 import "./i18n"
 import { ErrorBoundary } from "./components/modules/errors/ErrorBoundary"
